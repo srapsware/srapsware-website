@@ -1,71 +1,77 @@
 ---
-title: AI & Machine Learning Development Services
+title: AI & Machine Learning Software Solutions
 description: >-
-  Expert AI and machine learning development services. Build intelligent applications with neural networks,
-  NLP, computer vision, and predictive analytics.
-features: []
-steps:
-  - number: 1
-    title: Problem Discovery
-    description: >-
-      Define business problem, identify ML opportunities, assess data availability, and determine success
-      metrics.
-    duration: 1-2 weeks
-    icon: Search
-  - number: 2
-    title: Data Collection & Analysis
-    description: >-
-      Gather datasets, perform exploratory data analysis, identify patterns, handle missing data, and feature
-      engineering.
-    duration: 2-3 weeks
-    icon: Database
-  - number: 3
-    title: Model Development
-    description: Select algorithms, train models, hyperparameter tuning, cross-validation, and performance optimization.
-    duration: 4-6 weeks
-    icon: Brain
-  - number: 4
-    title: Model Evaluation
-    description: >-
-      Test accuracy, precision, recall, F1 score. Validate on unseen data, check for bias, and performance
-      metrics.
-    duration: 1-2 weeks
-    icon: Activity
-  - number: 5
-    title: Deployment & Integration
-    description: >-
-      Deploy to production, API integration, model serving with TensorFlow Serving or TorchServe, monitoring
-      setup.
-    duration: 2-3 weeks
-    icon: Upload
-  - number: 6
-    title: Monitoring & Retraining
-    description: Track model performance, detect drift, retrain with new data, A/B testing, continuous improvement.
-    duration: Ongoing
-    icon: RefreshCw
-children: []
+  Assess an AI use case, connect it to your product and define how quality will be evaluated. Explore
+  assistants, retrieval and AI-enabled business workflows.
 route: solutions/by-technology/ai-ml
-pageTitle: AI & Machine Learning Development Services
+pageTitle: AI & Machine Learning Software Solutions
+seoTitle: AI & Machine Learning Software Solutions
 pageDescription: >-
-  Expert AI and machine learning development services. Build intelligent applications with neural networks,
-  NLP, computer vision, and predictive analytics.
+  Assess an AI use case, connect it to your product and define how quality will be evaluated. Explore
+  assistants, retrieval and AI-enabled business workflows.
 scene: ai
 featured: false
-relatedProjects: []
+draft: false
+features:
+  - title: Use-case assessment
+    description: Identify the task, its users, available data and the consequences of an incorrect response.
+  - title: Knowledge and retrieval workflows
+    description: >-
+      Scope which sources an assistant can use, how they are updated and when the system should decline to
+      answer.
+  - title: Product and tool integration
+    description: Connect an AI feature to permitted application operations with explicit access boundaries.
+  - title: Evaluation and release controls
+    description: Create representative test cases, review failure modes and agree monitoring and human escalation.
+steps:
+  - title: Define the task
+    description: Describe the user problem and compare an AI approach with rules, search or ordinary automation.
+  - title: Review data and access
+    description: Identify permitted sources, sensitive fields, retention requirements and system permissions.
+  - title: Prototype and evaluate
+    description: Test representative tasks, unsupported requests and failure conditions before broad release.
+  - title: Integrate and monitor
+    description: Plan deployment, human handoff, usage visibility and a process for reviewing regressions.
+children: []
+questions:
+  - question: Do we need to train a machine learning model?
+    answer: >-
+      Not necessarily. Existing models, retrieval or deterministic rules may fit the task. Custom model
+      development requires suitable data and a separate evaluation of feasibility and maintenance.
+  - question: How do you evaluate an AI assistant?
+    answer: >-
+      Define representative tasks, expected behaviour, prohibited actions and escalation conditions. Review
+      factual errors and failed tool operations, not just fluent responses.
+  - question: Can AI responses be guaranteed accurate?
+    answer: >-
+      No. Product design needs clear limitations, validation where possible and human review for consequential
+      decisions.
+  - question: What is the difference between a chatbot and MCP?
+    answer: >-
+      A chatbot provides a conversational interface. MCP provides a standard interface through which
+      compatible AI clients can access selected tools or resources. They address different parts of a product.
 technologies:
   - Python
   - OpenAI
   - LangChain
-draft: false
-questions:
-  - question: How do you evaluate an AI feature?
-    answer: >-
-      We define representative tasks, data access boundaries and observable acceptance criteria. Human review
-      and failure handling are planned alongside the model or retrieval integration.
-  - question: What should we share to discuss ai & machine learning development?
-    answer: >-
-      Bring the problem you want to solve, current workflows, existing systems and any important deadlines. We
-      will clarify scope, dependencies and delivery options before preparing an estimate.
+relatedProjects:
+  - whoisextractor-ai-assistant
+  - truemailer-ai-assistant
+curatedWorkOnly: true
+ctaText: Discuss your AI use case
 ---
 
+## Start with a measurable task
+
+AI and machine learning software should have a defined job: helping visitors find information, assisting an internal team or connecting a conversation to a permitted action. Before selecting a model, establish the quality checks, data boundaries and operational ownership needed for that job.
+
+## Choose the smallest useful approach
+
+Use ordinary rules when the behaviour is predictable. Consider search and retrieval when answers need to refer to a maintained knowledge source. Consider a model-driven workflow when interpretation or generation is useful and its errors can be managed. These approaches can be combined without treating every feature as a custom training project.
+
+## Examples of our work
+
+Srapsware built website chatbots for [WhoisExtractor](/portfolio/whoisextractor-ai-assistant) and [TrueMailer](/portfolio/truemailer-ai-assistant). Explore the project pages to see the websites and the scope of the chatbot work.
+
+For a conversational product, explore [AI chatbots and assistants](/services/ai-ml/chatbot-assistants). For AI-facing tools, explore [MCP development](/services/ai-ml/mcp-development) and the [WhoisExtractor MCP example](/portfolio/whoisextractor-mcp).
 

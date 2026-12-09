@@ -1127,7 +1127,8 @@ collections:
           - Sparkles
           - Palette
           - Server
-        hint: Lucide icon name
+        hint: Homepage service-card icon; optional for detailed service pages.
+        required: false
       - label: Link
         name: link
         widget: string
@@ -1290,6 +1291,22 @@ collections:
         label: Page content
         widget: markdown
         required: false
+      - name: seoTitle
+        label: SEO title
+        widget: string
+        required: false
+      - name: ctaText
+        label: Project enquiry button
+        widget: string
+        required: false
+      - name: curatedWorkOnly
+        label: Show only selected project evidence
+        widget: boolean
+        required: false
+        default: false
+        hint: >-
+          Enable when automatic technology matches have not been verified. With no selected projects, the work
+          section is hidden.
     preview_path: '{{route}}'
   - name: faq
     label: FAQ
@@ -1495,6 +1512,22 @@ collections:
         label: Page content
         widget: markdown
         required: false
+      - name: seoTitle
+        label: SEO title
+        widget: string
+        required: false
+      - name: ctaText
+        label: Project enquiry button
+        widget: string
+        required: false
+      - name: curatedWorkOnly
+        label: Show only selected project evidence
+        widget: boolean
+        required: false
+        default: false
+        hint: >-
+          Enable when automatic technology matches have not been verified. With no selected projects, the work
+          section is hidden.
     editor:
       preview: true
   - name: products
@@ -1785,5 +1818,182 @@ collections:
         required: false
     editor:
       preview: true
+  - name: technologyPages
+    label: Technology page content
+    folder: content/technology-pages
+    create: true
+    slug: '{{technology}}'
+    summary: '{{title}}'
+    preview_path: '{{route}}'
+    fields:
+      - name: technology
+        label: Existing technology
+        widget: relation
+        collection: portfoliooptions
+        file: technologies
+        search_fields:
+          - technologies.*.title
+        value_field: technologies.*.slug
+        display_fields:
+          - technologies.*.title
+        hint: >-
+          Select the existing technology. This determines the filename and public URL; do not change after
+          publication.
+      - name: title
+        label: Title
+        widget: string
+      - name: description
+        label: Description
+        widget: text
+      - name: route
+        label: Technology route
+        widget: string
+        pattern:
+          - ^technologies/[a-z0-9-]+$
+          - Use technologies/existing-technology-slug.
+      - name: pageTitle
+        label: Detail-page heading
+        widget: string
+        required: false
+      - name: pageDescription
+        label: Detail-page description
+        widget: text
+        required: false
+      - name: scene
+        label: Illustration
+        widget: select
+        options:
+          - web
+          - backend
+          - mobile
+          - commerce
+          - cloud
+          - ai
+          - data
+          - integration
+          - security
+          - process
+          - studio
+          - editor
+          - devstack
+          - gps
+          - learning
+          - healthcare
+          - finance
+          - property
+          - chatbot
+          - mcp
+        default: web
+      - name: draft
+        label: Draft (excluded from public pages)
+        widget: boolean
+        default: false
+        required: false
+      - name: features
+        label: Deliverables
+        widget: list
+        required: false
+        summary: '{{fields.title}}'
+        fields:
+          - name: title
+            label: Title
+            widget: string
+          - name: description
+            label: Description
+            widget: text
+      - name: steps
+        label: Delivery steps
+        widget: list
+        required: false
+        summary: '{{fields.title}}'
+        fields:
+          - name: title
+            label: Title
+            widget: string
+          - name: description
+            label: Description
+            widget: text
+      - name: children
+        label: Explore cards
+        widget: list
+        required: false
+        fields:
+          - name: title
+            label: Title
+            widget: string
+          - name: description
+            label: Description
+            widget: text
+          - name: href
+            label: Internal link
+            widget: string
+            required: false
+          - name: features
+            label: Highlights
+            widget: list
+            required: false
+            field:
+              name: feature
+              label: Highlight
+              widget: string
+      - name: questions
+        label: Page-specific questions
+        widget: list
+        required: false
+        fields:
+          - name: question
+            label: Question
+            widget: string
+          - name: answer
+            label: Answer
+            widget: markdown
+      - name: relatedProjects
+        label: Selected portfolio projects
+        widget: relation
+        required: false
+        collection: portfolio
+        search_fields:
+          - title
+        value_field: '{{slug}}'
+        display_fields:
+          - title
+        multiple: true
+      - name: technologies
+        label: Related technologies
+        widget: relation
+        required: false
+        collection: portfoliooptions
+        file: technologies
+        multiple: true
+        search_fields:
+          - technologies.*.title
+        value_field: technologies.*.title
+        display_fields:
+          - technologies.*.title
+      - name: industry
+        label: Industry match
+        widget: string
+        required: false
+      - name: body
+        label: Page content
+        widget: markdown
+        required: false
+      - name: seoTitle
+        label: SEO title
+        widget: string
+        required: false
+      - name: ctaText
+        label: Project enquiry button
+        widget: string
+        required: false
+      - name: curatedWorkOnly
+        label: Show only selected project evidence
+        widget: boolean
+        required: false
+        default: false
+        hint: >-
+          Enable when automatic technology matches have not been verified. With no selected projects, the work
+          section is hidden.
+    identifier_field: technology
 display_url: https://www.srapsware.com
 site_url: https://www.srapsware.com

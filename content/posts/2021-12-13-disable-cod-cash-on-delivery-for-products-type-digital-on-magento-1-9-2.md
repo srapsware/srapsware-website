@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: Disable COD (Cash on Delivery) for products type digital on Magento 1.9.2
 date: 2021-12-13T09:18:35.671Z
@@ -17,6 +17,9 @@ draft: false
 toc: true
 comments: true
 ---
+
+> **Version note:** This is a historical Magento 1.9.2 tutorial, not a Magento 2 implementation. Review the exact platform version and test changes in staging before use. For a current store assessment, see our [Magento development service](/services/ecommerce-development/magento).
+
 The management of the payment system is at the heart of the Magento Store system. Handle carefully to optimize sales as best as possible to maximize and minimize the efforts is crucial.
 
 The necessity to disable the payment mode programmatically in Magento occurs when you want to show specific methods like CCAvenue to Indian customers only or restrict Magento client groups to the use of offline payment methods, etc.

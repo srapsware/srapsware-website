@@ -13,6 +13,14 @@ The existing Git-backed Decap CMS at `/admin/` now edits services, solutions, pr
 
 ## Validation
 
+### Search landing pages
+
+- Services and solutions have optional `seoTitle` (browser/search title) and `ctaText` (project enquiry button) fields. The visible heading remains `pageTitle`. Empty optional fields retain the existing defaults.
+- Enable `curatedWorkOnly` to show only explicitly selected portfolio evidence. When enabled with no selected projects, no work section appears. Confirm project names, contribution and technologies before selecting them.
+- Use **Technology page content** in the CMS to enrich an existing technology URL. Select its existing technology record, keep `route` equal to `technologies/{technology slug}`, and edit the body, features, process, FAQs and CTA. The Markdown filename must match the technology slug. The logo/catalogue record remains in the existing technology settings.
+- Technology pages without an editorial record retain their existing layout. Published editorial records use the shared offering components and feed the website search index. Draft editorial records fall back to the existing technology page.
+- The Rails article retains its original URL. Its commercial destination is `/services/web-development/ruby-on-rails`. Do not add project statistics or experience claims without evidence.
+
 Run `pnpm check:content`, `pnpm check:links`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`. The production build validates content relationships. Run `pnpm audit:seo` against a production build for a complete route audit. See `OPERATIONS.md` for browser checks.
 
 Existing URLs are preserved; a later slug change needs an explicit permanent redirect.

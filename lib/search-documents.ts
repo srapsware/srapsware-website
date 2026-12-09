@@ -1,4 +1,4 @@
-import { getOfferings,getProducts,getProductDocuments } from './page-content'
+import { getOfferings,getProducts,getProductDocuments,getTechnologyOffering } from './page-content'
 import { guides } from '@/config/resources'
 import { getAllBlogPosts,getAllPortfolio,getTechnologies } from './content'
 
@@ -182,11 +182,13 @@ export function buildSearchIndex(): SearchDocument[] {
   const technologies = getTechnologies()
   technologies.forEach(tech => {
     if (tech.active) {
+      const detail = getTechnologyOffering(tech.slug)
       documents.push({
         id: `tech-${tech.slug}`,
         type: 'technology',
-        title: tech.title,
-        description: tech.description,
+        title: detail?.pageTitle || tech.title,
+        description: detail?.pageDescription || tech.description,
+        content: detail ? stripMarkdown(detail.content) : undefined,
         tags: [tech.category, tech.experience],
         url: `/technologies/${tech.slug}`,
       })

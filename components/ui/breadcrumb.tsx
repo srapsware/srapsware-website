@@ -97,6 +97,9 @@ function generateBreadcrumbs(pathname: string): BreadcrumbItem[] {
 
 // Format path segment to readable label
 function formatLabel(segment: string): string {
+  // Static rendering can receive an encoded segment while the browser pathname
+  // contains its decoded equivalent. Keep their visible labels identical.
+  try { segment = decodeURIComponent(segment) } catch { /* Keep malformed input readable. */ }
   return segment
     .split('-')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))

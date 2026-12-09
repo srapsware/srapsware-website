@@ -61,3 +61,9 @@ questions:
 ---
 
 
+
+## Next.js websites and applications
+
+Explore our [Next.js development approach](/technologies/nextjs) for content integration, rendering choices, reusable components and deployment planning.
+
+For existing Vue or content-driven React sites, explore [Nuxt development](/technologies/nuxtjs) and [Gatsby maintenance and development](/technologies/gatsby).

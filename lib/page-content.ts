@@ -12,6 +12,7 @@ export interface Offering {
   slug: string; route: string; title: string; pageTitle?: string; description: string; pageDescription?: string; content: string;
   scene: SceneKey; features: ContentStep[]; steps: ContentStep[]; children: ContentStep[];
   questions: { question: string; answer: string }[]; technologies?: string[]; relatedProjects?: string[]; industry?: string; draft?: boolean;
+  seoTitle?: string; ctaText?: string; curatedWorkOnly?: boolean;
 }
 export interface Product {
   slug: string; title: string; description: string; content: string; scene: SceneKey; status: string; platform: string;
@@ -44,6 +45,7 @@ export function getOfferings(): Offering[] {
   return entries
 }
 export const getOffering = (route: string) => getOfferings().find(item => item.route === route)
+export const getTechnologyOffering = (slug: string) => readCollection<Offering>('technology-pages').find(item => item.slug === slug)
 export const getProducts = () => readCollection<Product>('products')
 export const getProduct = (slug: string) => getProducts().find(item => item.slug === slug)
 export const getProductDocuments = () => readCollection<ProductDocument>('product-documents').filter(doc => getProduct(doc.product))

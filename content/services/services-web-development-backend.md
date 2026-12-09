@@ -61,3 +61,7 @@ questions:
 ---
 
 
+
+## Related development scopes
+
+For a Rails application or a defined outsourcing engagement, explore [Ruby on Rails development](/services/web-development/ruby-on-rails). For connecting existing applications, see [system integration](/solutions/digital-transformation/integration).

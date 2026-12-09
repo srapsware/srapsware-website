@@ -12,5 +12,5 @@
       sections.map(function(s,i){return h('section',{key:i},h('h2',null,s.title),h('p',null,s.description||s.text));}),
       props.widgetFor('body'), data.answer && h('p',null,data.answer));
   }
-  ['blog','portfolio','services','solutions','products','productDocuments','resources','pages','faq'].forEach(function(name){CMS.registerPreviewTemplate(name,Preview);});
+  ['blog','portfolio','services','solutions','technologyPages','products','productDocuments','resources','pages','faq'].forEach(function(name){CMS.registerPreviewTemplate(name,Preview);});
 }());
